@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}Create New Expansion{% endblock %}
+{% block title %}Add New Expansion{% endblock %}
+{% block header %}Add New Expansion{% endblock %}
 
 {% block content %}
 
-<h1>Create New Expansion</h1>
 <form method="POST">
 	<p>Expansion Name: <input type="text" name="name" /></p>
-	<p><input type="submit" value="Submit" /></p>
+	<p><input class="submit-button" type="submit" value="Submit" /></p>
 
 	{% if error %}
-		<p class="error">Not an existing expansion name</p>
+		<p class="error-message">Not an existing expansion name</p>
 	{% endif %}
 </form>
 

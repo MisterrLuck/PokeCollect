@@ -1,14 +1,94 @@
+:root {
+	--text-colour: #e6e6e6;
+	
+	--main-background-colour: #232323;
+	--secondary-background-colour: #544c4c;
+	--highlight-background-colour: #545454;
+	
+	--button-border: 3px solid #1d1e24;
+	--button-border-radius: 5px;
+	--button-border-hover: ;
+
+	--expansion-border: 5px solid #693333; 
+	--expansion-border-radius: 10px;
+	--expansion-border-hover: 5px solid #8a4343;
+}
+
 body {
-	background-color: #232323;
-	color: #e6e6e6
+	background-color: var(--main-background-colour);
+	color: var(--text-colour);
 }
 
-a:link {
-	color: #b942f5
+a {
+	color: var(--text-colour);
+	text-decoration: none;
 }
 
-a:visited {
-	color: #e1a6ff
+#header {
+	/* background-color: var(--secondary-background-colour); */
 }
+
+ul.main-bar {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+	/* background-color: var(--background-colour); */
+	background-color: var(--secondary-background-colour);
+	overflow: auto;
+    width: 100%;
+    height: auto;
+    position: relative;
+
+	margin-bottom: 5px;
+}
+
+ul.main-bar li a {
+	display: block;
+	color: var(--text-colour);
+	text-decoration: none;
+    float: left;
+    padding: 15px;
+}
+
+ul.main-bar li a:hover {
+  background-color: var(--highlight-background-colour);
+}
+
+/* home.html */
+.expansion-collection-div {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.expansion-div {
+	border: var(--expansion-border);
+	border-radius: var(--expansion-border-radius);
+	background-color: var(--secondary-background-colour);
+	width: 300px;
+	height: 150px;
+	margin: 5px;
+}
+
+.expansion-div:hover {
+	border: var(--expansion-border-hover);
+	background-color: var(--highlight-background-colour);
+}
+
+.expansion-logo {
+	object-fit: contain;
+	width: 100%;
+	height: 100%;
+}
+
+#no-expansions {}
+
+/* view_expansion.html */
+.small-card {}
+.card-image {}
+
+/* Shared */
+.submit-button {}
+.error-message {}
+
 
 /* TODO: add styling to `error` class */

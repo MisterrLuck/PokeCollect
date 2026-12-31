@@ -2,17 +2,26 @@
 {% extends "base.html" %}
 
 {% block title %}Pokemon Card Collection{% endblock %}
+{% block header %}Expansions{% endblock %}
 
 {% block content %}
-<p><a id="new-expansion" href="{{ url_for('add_expansion') }}">Add Expansion</a></p>
+	<div class="expansion-collection-div">
 
-	{% for expansion in expansions %}
-		<div class="expansion-label">
-			<h2><a href="{{ url_for('view_expansion', slug=expansion.slug) }}">{{ expansion.name }}</a></h2>
-			<img src="{{ expansion.logo_url }}">
+		{% if expansions %}
+			{% for expansion in expansions %}
+				<div class="expansion-div">
+					<a href="{{ url_for('view_expansion', slug=expansion.slug) }}">
+						<img class="expansion-logo" src="{{ expansion.logo_url }}">
+					</a>
+				</div>
+			{% endfor %}
+		{% endif %}
+
+		<div class="expansion-div">
+			<a href="{{ url_for('add_expansion') }}">
+				<img class="expansion-logo" src="static/plus.png">
+			</a>
 		</div>
-	{% else %}
-		<h3 id="no-sets">No sets in your collection :(</h3>
-	{% endfor %}
+	</div>
 
 {% endblock %}

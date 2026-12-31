@@ -19,7 +19,6 @@ login_manager.init_app(app)
 init_db()
 add_users()
 
-
 # My own login_required decorator
 def need_login(func):
     def wrapper(*args, **kwargs):
@@ -28,6 +27,9 @@ def need_login(func):
         return redirect(url_for("login"))
     wrapper.__name__ = func.__name__
     return wrapper
+
+def error_page(message: str, code: int = 404):
+    return render_template("error.html", error_message=message, error_code=code)
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -40,6 +42,10 @@ def load_user(user_id):
 def shutdown_session(exception=None):
     db_session.remove()
 
+# HACK: Remove this later
+@app.route("/base")
+def base():
+    return render_template("base.html")
 
 @app.route("/")
 def hello_world():
@@ -55,7 +61,12 @@ def home():
 @need_login
 def view_expansion(slug: str):
     cards = Card.query.filter_by(expansion_slug=slug).all()
-    return render_template("view_expansion.html", cards=cards)
+    expansions = Expansion.query.filter_by(slug=slug).all()
+
+    if len(cards) == 0 or len(expansions) == 0:
+        return error_page(f"Expansion `{slug}` not found")
+
+    return render_template("view_expansion.html", cards=cards, expansion_name=expansions[0].name)
 
 @app.route("/new_expansion", methods=["GET", "POST"])
 @need_login
@@ -83,37 +94,6 @@ def add_expansion():
 
     return render_template("new_expansion.html", error=error)
 
-@app.route("/new_card", methods=["GET", "POST"])
-@need_login
-def new_card():
-    if request.method == "POST":
-        card_name = request.form["name"]
-        card_slug = request.form["set"]
-        expansion_slug = ""
-        image_url = ""
-        count = request.form["count"]
-        
-        card = Card(current_user.name, card_name, card_slug, expansion_slug, image_url, count)
-        db_session.add(card)
-        db_session.commit()
-
-        return redirect(url_for("home"))
-
-    return render_template("new_card.html")
-
-
-@app.route("/view")
-@app.route("/view/<card_id>")
-@need_login
-def view_card(card_id=None):
-    card = Card.query.filter_by(id=card_id).all()
-    if len(card):
-        card = card[0]
-    else:
-        card = None
-    return render_template("view_card.html", card=card)
-
-# TODO: Keep track of login user
 @app.route("/login", methods=["GET", "POST"])
 def login():
     error = False
@@ -121,18 +101,15 @@ def login():
     # Submitted login details
     if request.method == "POST":
         username = request.form["username"]
-        # Filters the users in the database by this name
         user = db_session.query(User).filter_by(name=username).all()
+
         if len(user):
             user = user[0]
             login_user(user)
 
-            # The login manager wiki recommends adding safety features here
-            # But I can't be bothered so it's probably fine
-            temp = redirect(url_for("hello"))
-            return temp
-        else:
-            error = True
+            # NOTE: The login manager wiki recommends adding safety features here but I can't be bothered so it's probably fine
+            return redirect(url_for("hello"))
+        error = True
 
     # launches login if GET method or if error
     return render_template("login.html", error=error)

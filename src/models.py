@@ -30,7 +30,7 @@ class Expansion(Base):
         self.logo_url = logo_url
 
     def __repr__(self):
-        return f"<Expansion {self.name!r} (self.slug)>"
+        return f"<Expansion {self.name!r} ({self.slug})>"
 
 class Card(Base):
     __tablename__ = "cards"

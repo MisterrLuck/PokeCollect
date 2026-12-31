@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
 {% block title %}Login to Pokemon Collection{% endblock %}
+{%block header %}Login using your username{% endblock %}
 
 {% block content %}
 
-<h1>Login using your username</h1>
 <form method="POST">
 	<p>Name <input type="text" name="username" /></p>
-	<p><input type="submit" value="Submit" /></p>
+	<p><input class="submit-button" type="submit" value="Submit" /></p>
 
 	{% if error %}
-		<p class="error">Not a valid username</p>
+		<p class="error-message">Not a valid username</p>
 	{% endif %}
 </form>
 {% endblock %}

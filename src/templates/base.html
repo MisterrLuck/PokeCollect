@@ -7,17 +7,19 @@
 		<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 	</head>
 	<body>
-		<nav>
+		<h1 id="header">{% block header %}PokeCollect{% endblock %}</h1>
+		<ul class="main-bar">
 			{% if current_user.is_authenticated %}
-				<a class="main-bar" href="{{ url_for('home') }}">Collection</a>
-				<a class="main-bar" href="{{ url_for('logout') }}">Logout</a>
-
+				<li><a class="main-bar-button" href="{{ url_for('home') }}">Collection</a></li>
+				<li><a class="main-bar-button" href="{{ url_for('logout') }}">Logout</a></li>
 			{% else %}
-				<a class="main-bar" href="{{ url_for('login') }}">Login</a>
-
+				<li><a class="main-bar-button" href="{{ url_for('login') }}">Login</a></li>
 			{% endif %}
-				<a class="main-bar" href="{{ url_for('hello') }}">Hello</a>
-		</nav>
-	{% block content %}{% endblock %}
+
+			<li><a class="main-bar-button" href="{{ url_for('hello') }}">Hello</a></li>
+		</ul>
+	
+	{% block content %}
+	{% endblock %}
 	</body>
 </html>
